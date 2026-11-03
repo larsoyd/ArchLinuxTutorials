@@ -1719,9 +1719,9 @@ The reported `charge_type` is usually `Trickle` or `Fast`. `Fast` confirms the r
 
 ### Advanced: Qt animations on high-refresh-rate monitors
 
-**This replaces `qt6-base`, a package KDE Plasma depends on, with a third-party patched build. A broken or delayed update can leave the desktop unusable and may require recovery from a live environment.**
+**QtWidget applications like System Settings and the Dolphin File Manager currently has an issue where they are locked to 60 FPS regardless of display settings. This means scrolling and animations in QtWidget applications appear slow on high refresh monitors. The issue is a hard coded value in Qt6 itself, which unfortunately cannot be changed via an environmental variable. Therefore you must replaces `qt6-base` to fix this, which is the foundational package KDE Plasma depends on. A broken or delayed update can thus leave the desktop unusable and may require recovery from a live environment.**
 
-Only consider it if you are comfortable entering a chroot and reinstalling the official `qt6-base` package to recover.
+Only consider it if you are comfortable entering a chroot and reinstalling the official `qt6-base` package to recover. Not for new users.
 
 The workaround targets Qt animations that appear capped around 60 frames per second on faster displays, such as scrolling in Dolphin or System Settings. The patch changes a timing value from 16 to 4. See the [KDE discussion of high-refresh-rate animations](https://www.old.reddit.com/r/kde/comments/1p26pu0/highrefreshrate_users_were_working_on_removing/) for context.
 
