@@ -19,4 +19,6 @@ rw rootflags=noatime nowatchdog loglevel=3 zswap.enabled=1 zswap.shrinker_enable
 | `zswap.compressor=zstd` | Select zstd compression for this example. |
 | `zswap.max_pool_percent=30` | Set the Zswap pool limit as a percentage of RAM. |
 
+To set your main monitor's mode at boot with `video=`, see [Primary monitor mode at boot](../../arch_kde_post_tutorial.md#primary-monitor-mode-at-boot) in the post-install guide.
+
 I keep the Zswap settings explicit so the intended setup remains visible when changing kernels. If you switch to a Zram setup, review whether to disable Zswap with `zswap.enabled=0` rather than keeping both configurations by accident.

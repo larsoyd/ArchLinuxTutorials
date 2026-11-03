@@ -1730,6 +1730,78 @@ The workaround targets Qt animations that appear capped around 60 frames per sec
 pikaur -S --needed qt6-base-hifps
 ```
 
+---
+
+### Primary monitor mode at boot
+
+I set my main monitor's resolution and refresh rate on the kernel command line with `video=`. The kernel uses that mode for boot messages and the text console on tty1. Without it, the kernel picks the mode the monitor marks as preferred. My MSI MAG345CQR runs at 180 Hz but prefers 3440x1440 at 60 Hz.
+
+[drm-kms(7)](https://man.archlinux.org/man/drm-kms.7.en) explains why the choice is left to you. The program driving the display selects the connectors to use and a mode for each, and the first mode in the list is only "often a suitable choice". Before Plasma starts, that program is the kernel's own console, and `video=` makes the choice for it. Plasma then becomes the DRM master, which has exclusive access to mode setting, so your Display Configuration still applies on the desktop. If you set kmscon's `mode` option, [kmscon(1)](https://man.archlinux.org/man/kmscon.1.en) notes that `video=` may be required for enough framebuffer memory at large resolutions.
+
+List the connected monitors with their largest resolution and model name:
+
+```zsh
+# List connected monitors
+for c in /sys/class/drm/card*-*; do
+  [[ $(< $c/status) == connected ]] || continue
+  print -- "${c:t} $(head -n1 $c/modes) $(di-edid-decode $c/edid | sed -n 's/.*Product Name: //p')"
+done
+```
+
+Output from my system:
+
+```text
+card1-DP-1 3440x1440 'MSI MAG345CQR'
+card1-DP-2 1920x1080 'DELL P2417H'
+card1-HDMI-A-1 1920x1080 'SAMSUNG'
+```
+
+`di-edid-decode` comes with libdisplay-info, which KWin depends on. `video=` takes the connector name without the `card1-` prefix, so my main monitor is `DP-1`.
+
+List the refresh rates your main monitor reports. Replace `card1-DP-1` with the name from the list:
+
+```zsh
+# List the timings reported by the monitor
+di-edid-decode /sys/class/drm/card1-DP-1/edid | grep DTD
+```
+
+These two lines from my output show the preferred mode, `DTD 1`, and the one I use:
+
+```text
+    DTD 1:  3440x1440   59.998875 Hz  43:18    88.858 kHz    319.890000 MHz (797 mm x 334 mm)
+    DTD:  3440x1440  180.000000 Hz  16:9    267.300 kHz    962.280000 MHz (aspect 16:9, no 3D stereo)
+```
+
+Open the kernel command line:
+
+```zsh
+sudo nano /etc/kernel/cmdline
+```
+
+Add the option to the end of the existing line, separated by a space. These are my values:
+
+```text
+video=DP-1:3440x1440@180
+```
+
+Round the refresh rate to a whole number, for example `144` for 143.999925 Hz. The kernel looks for a mode with that exact resolution and rounded rate. If none matches, it [calculates its own timings](https://github.com/torvalds/linux/blob/v7.2/drivers/gpu/drm/drm_probe_helper.c#L146-L179), which the monitor may not accept. See the [kernel mode documentation](https://docs.kernel.org/fb/modedb.html) for the other flags.
+
+[kernel-install(8)](https://man.archlinux.org/man/kernel-install.8.en) reads `/etc/kernel/cmdline` when it builds the UKIs, so rebuild them:
+
+```zsh
+# Rebuild the UKIs with the new command line
+sudo kernel-install add-all
+```
+
+The reboot in the next section applies it. Afterwards, check that the kernel received the option:
+
+```zsh
+# Show the video option of the running kernel
+grep -o 'video=[^ ]*' /proc/cmdline
+```
+
+To undo it, remove the option, rebuild the UKIs, and reboot.
+
 ## Finish
 
 Before the final reboot, you can remove orphaned packages: dependencies no longer required by installed packages. Review the removal list before confirming. The command also removes their configuration files and any dependencies that become unused:
