@@ -1734,7 +1734,7 @@ pikaur -S --needed qt6-base-hifps
 
 ### Primary monitor mode at boot
 
-I set my main monitor's resolution and refresh rate on the kernel command line with `video=`. The kernel uses that mode for boot messages and the text console on tty1. Without it, the kernel picks the mode the monitor marks as preferred, which for my MSI MAG345CQR which can run at 180 Hz but "prefers" 60 Hz.
+I set my main monitor's resolution and refresh rate on the kernel command line with `video=`. The kernel uses that mode for boot messages and the text console on tty1. Without it, the kernel picks the mode the monitor marks as preferred, which for my MSI MAG345CQR is 60 Hz even though it can run at 180 Hz. The issue with this which I noticed is your monitor taking an extra second to turn on and the login screen being set to it's "preferred" Hz which on my system registered as slow. Other monitors might even prefer a lower resolution which will make the login screen appear to be squished, blurry and/or impossible to read.
 
 The program driving the display selects the connectors to use and a mode for each, and adding `video=` makes the choice for it. Plasma then becomes the DRM master, which has exclusive access to mode setting, so your Display Configuration also applies on the desktop. `video=` is also required for [kmscon(1)](https://man.archlinux.org/man/kmscon.1.en) if you set the `mode` option so that you have enough framebuffer memory at large resolutions.
 
