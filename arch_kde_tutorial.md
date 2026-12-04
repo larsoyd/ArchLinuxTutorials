@@ -704,7 +704,7 @@ nano /etc/kernel/cmdline
 Contents of `/etc/kernel/cmdline`, all on one line:
 
 ```text
-rw rootflags=noatime nowatchdog loglevel=3 zswap.enabled=1 zswap.shrinker_enabled=1 zswap.compressor=zstd zswap.max_pool_percent=30
+rw rootflags=noatime nowatchdog loglevel=3 zswap.enabled=1 zswap.shrinker_enabled=1 zswap.compressor=lz4 zswap.max_pool_percent=30
 ```
 
 GPT discovery avoids needing a root filesystem UUID here. Read the [kernel flag explanations](extra/misc/kernelflags.md) before choosing the additional settings.
