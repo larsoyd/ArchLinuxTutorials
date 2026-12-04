@@ -702,11 +702,27 @@ pikaur -S --needed chromium
 
 ---
 
-### NVIDIA session variables
+### Environmental session variables
 
-Plasma loads session environment scripts from `~/.config/plasma-workspace/env`. The following examples use separate `.sh` files for NVIDIA settings. Apply only the sections relevant to your hardware.
+Plasma loads session environment scripts from `~/.config/plasma-workspace/env`. The following examples use separate `.sh` files . Apply only the sections relevant to your hardware.
+
+#### PATH
+
+This is strongly recommended unless you have a specific reason not to regardless of your hardware configuration. It makes locally installed executables available to graphical applications and other processes launched by the Plasma session, rather than only to interactive terminal sessions. This is limited to only the Plasma session which reduces its footprint which is ideal.
+
+```zsh
+nano ~/.config/plasma-workspace/env/local-bin.sh
+```
+
+Contents of `local-bin.sh`:
+
+```sh
+PATH=$HOME/.local/bin:$HOME/bin:$PATH
+```
 
 #### Video acceleration
+
+This is only necessary for NVIDIA to work with video acceleration.
 
 ```zsh
 nano ~/.config/plasma-workspace/env/libva-values.sh
@@ -720,7 +736,7 @@ export MOZ_DISABLE_RDD_SANDBOX=1
 export NVD_BACKEND=direct
 ```
 
-For NVIDIA driver **580.105.08 or newer**, also add:
+For NVIDIA driver **580.105.08 or newer** and with cuda installed you should also add this. It provides further support:
 
 ```sh
 export CUDA_DISABLE_PERF_BOOST=1
