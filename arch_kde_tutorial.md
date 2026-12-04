@@ -501,18 +501,36 @@ LC_TIME=nb_NO.UTF-8
 LC_MEASUREMENT=nb_NO.UTF-8
 ```
 
-Set the console keymap and a larger console font:
+#### Set the console keymap and a larger console font
+
+I am going to use a Norwegian keyboard layout and a Terminus console font. Replace these values according to your keyboard and font preferences.
+
+To find available console keymaps, XKB layouts and console fonts, use:
+
+```bash
+# List available console keymaps
+localectl list-keymaps
+
+# List available XKB layouts
+localectl list-x11-keymap-layouts
+
+# List available console fonts
+ls /usr/share/kbd/consolefonts/
+```
+
+And finally, set your keyboard layouts and console font in `/etc/vconsole.conf`:
 
 ```zsh
 nano /etc/vconsole.conf
 ```
 
-Contents of `/etc/vconsole.conf`:
-
 ```ini
 KEYMAP=no-latin1
+XKBLAYOUT=no
 FONT=ter-118n
 ```
+
+Note that console keymaps and XKB layouts follow different naming conventions and do not necessarily share the same identifier.
 
 KDE has its own keyboard configuration. Create it for your user so the desktop starts with the intended layout:
 
