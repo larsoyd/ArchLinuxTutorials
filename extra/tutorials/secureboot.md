@@ -34,7 +34,9 @@ Open **Command Prompt as Administrator** (`cmd`) and check whether BitLocker or 
 manage-bde -status C:
 ```
 
-If BitLocker protection is off, return to firmware, disable Secure Boot, and boot Arch. If protection is on, obtain the 48-digit recovery password first:
+If BitLocker protection is off then there is nothing more that is needed on Windows. Reboot, return to BIOS/firmware, disable Secure Boot, and boot Arch then proceed from [this](https://github.com/larsoyd/ArchLinuxTutorials/blob/main/extra/tutorials/secureboot.md#before-you-begin) step. 
+
+If protection *is* on, then you **must** obtain the 48-digit recovery password first:
 
 ```bat
 manage-bde -protectors -get C:
@@ -46,7 +48,7 @@ Do not continue until the recovery key has been saved somewhere accessible.
 
 ### Suspend BitLocker before changing Secure Boot keys
 
-From an Administrator Command Prompt:
+Afterwards you run this in an Administrator Command Prompt to temporarily suspend BitLocker:
 
 ```bat
 manage-bde -protectors -disable C: -rebootcount 0
@@ -55,6 +57,8 @@ manage-bde -protectors -disable C: -rebootcount 0
 `-rebootcount 0` keeps protection suspended until you manually enable it again. This is useful because setting up custom Secure Boot keys may require several reboots between Windows, Arch, and the firmware settings.
 
 Suspending protection does not decrypt Windows or remove its protectors. It temporarily allows booting while the measured configuration changes. You can now disable Secure Boot in firmware and boot Arch.
+
+---
 
 ## Before you begin
 
