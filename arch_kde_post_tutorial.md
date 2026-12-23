@@ -765,9 +765,11 @@ export GST_PLUGIN_FEATURE_RANK=nvmpegvideodec:MAX,nvmpeg2videodec:MAX,nvmpeg4vid
 
 **NB:** Without AV1 hardware support, you should append `avdec_av1:NONE` and `av1dec:NONE` at the end of the comma-separated list. If you are unsure on if your hardware supports AV1 or not, run `vainfo 2>/dev/null | grep -i av1` in your terminal. If it pops out something like `VAProfileAV1Profile0  :	VAEntrypointVLD` then it does, if there is nothing then it does not.
 
+---
+
 #### GLX driver selection
 
-Libglvnd normally selects the OpenGL vendor automatically. If an application selects the wrong renderer, this setting explicitly requests NVIDIA:
+Libglvnd normally selects the OpenGL vendor automatically however this is not always reliable which leads to frustrating troubleshooting as to why your game or w/e runs at 3 FPS. If an application selects the wrong renderer, this setting explicitly requests NVIDIA:
 
 ```zsh
 nano ~/.config/plasma-workspace/env/glx-nvidia-values.sh
