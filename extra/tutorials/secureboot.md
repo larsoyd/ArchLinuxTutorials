@@ -533,7 +533,7 @@ Only reboot after it reports that every required EFI file is signed.
 
 ## Windows Verification / Resume BitLocker after Windows boots successfully
 
-Skip this section unless you dual-boot Windows. You can now reboot into Windows with Secure Boot enabled and confirm it works. If it does and you didn't have BitLocker enabled you may reboot back to Arch and continue the tutorial here. If it didn't follow the troubleshooting steps down below. 
+Skip this section unless you dual-boot Windows. You can now reboot into Windows with Secure Boot enabled and confirm it works. If it does and you didn't have BitLocker enabled you may reboot back to Arch and continue the tutorial [here](https://github.com/larsoyd/ArchLinuxTutorials/blob/main/extra/tutorials/secureboot.md#18-optional-update-the-secure-boot-dbx-revocation-database). If it didn't follow the troubleshooting steps down below. 
 
 If you suspended BitLocker earlier, open an administrator Command Prompt and resume protection:
 
@@ -588,7 +588,7 @@ sudo sbctl enroll-keys --microsoft
 
 **DO NOT** manually modify or privately re-sign `bootmgfw.efi`. Windows Boot Manager should remain signed, maintained and serviced by Microsoft.
 
-## 18 Optional: Update the Secure Boot dbx revocation database
+## 18) Recommended: Update the Secure Boot dbx revocation database
 
 The `dbx` database revokes vulnerable EFI programs and boot loaders. Fwupd may offer a UEFI dbx update after Secure Boot is enabled, even when no BIOS update is available.
 
@@ -672,7 +672,7 @@ fwupd uses date-formatted dbx versions, so a large-looking jump such as `2022080
 
 The dbx payload is written while Linux is running but becomes active after restarting.
 
-## 17) Troubleshooting: Older computers and limited EFI NVRAM
+#### Troubleshooting: Older computers and limited EFI NVRAM
 
 Older firmware may lack space for a dbx update in its EFI variable storage. This is separate from the EFI System Partition:
 
@@ -715,8 +715,12 @@ Wait until the machine is fully off, start it again, and recheck available space
 
 Distinguish an update failure from a warning about space for a future write. Check the reported dbx version and update history after rebooting. If the new version is present and the update succeeded, that update was applied; a remaining space warning still matters for future updates. Avoid forcing another write when the firmware reports insufficient space.
 
-## Protecting the files on the drive
+---
 
-Secure Boot verifies the boot chain. It does not encrypt the SSD or prevent someone reading unencrypted data after removing the drive.
+## End
 
-For protection against offline access to files, consider the [LUKS encryption guide](luks.md).
+If you successfully reached this step, then you have successfully enabled SecureBoot on Arch Linux - Good job!
+
+But a dose of cold water here, while Secure Boot verifies the boot chain, it does not encrypt the SSD or prevent someone reading unencrypted data after removing the drive.
+
+For protection against offline access to files, strongly consider the recommended [LUKS encryption guide](luks.md).
