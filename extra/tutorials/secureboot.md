@@ -20,19 +20,13 @@ Secure Boot makes the firmware reject untrusted or modified EFI boot files. In t
 
 ## Optional: Prepare Windows for dual boot
 
-If you also boot Windows, complete this preparation before changing Secure Boot keys.
+Even though the tutorial didn't account for dual booting, some of you may be dual booting now or followed the tutorial on *every step* except for that. So this **OPTIONAL** section is **ONLY** for users who also boot Windows, please complete this preparation before changing Secure Boot keys. 
 
-Windows can boot with a custom Platform Key when the required Microsoft certificates remain in `KEK` and `db`. This guide includes them with `--microsoft`. The enrollment command shown here is a reference; run it at the enrollment step below:
-
-```zsh
-sudo sbctl enroll-keys --microsoft
-```
-
-Keep `--microsoft` even if you do not dual-boot. Firmware components and hardware Option ROMs may also depend on Microsoft certificates.
+You may think clearing Platform Keys will break your Windows install, but it won't. Windows can boot with a custom Platform Key when the required Microsoft certificates remain in `KEK` and `db`. This guide includes them with `--microsoft` which every user regardless of dual booting or not is required to do.
 
 ### Prepare Windows
 
-Boot Windows before starting. If you disabled Secure Boot for the Arch installation, re-enable it in firmware for this preparation.
+Boot Windows before starting any other steps of this tutorial. If you disabled Secure Boot for the Arch installation, re-enable it in firmware for this preparation.
 
 Open **Command Prompt as Administrator** (`cmd`) and check whether BitLocker or Windows Device Encryption protects the Windows system drive:
 
