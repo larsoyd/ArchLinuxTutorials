@@ -763,7 +763,7 @@ Contents of `gst-nvidia-values.sh`:
 export GST_PLUGIN_FEATURE_RANK=nvmpegvideodec:MAX,nvmpeg2videodec:MAX,nvmpeg4videodec:MAX,nvh264sldec:MAX,nvh264dec:MAX,nvjpegdec:MAX,nvh265sldec:MAX,nvh265dec:MAX,nvvp9dec:MAX
 ```
 
-Without AV1 hardware support, you may also want to append `avdec_av1:NONE` and `av1dec:NONE` to the comma-separated list, for example when using a WebKitGTK browser.
+**NB:** Without AV1 hardware support, you should append `avdec_av1:NONE` and `av1dec:NONE` at the end of the comma-separated list. If you are unsure on if your hardware supports AV1 or not, run `vainfo 2>/dev/null | grep -i av1` in your terminal. If it pops out something like `VAProfileAV1Profile0  :	VAEntrypointVLD` then it does, if there is nothing then it does not.
 
 #### GLX driver selection
 
