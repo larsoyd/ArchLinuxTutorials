@@ -533,7 +533,7 @@ Only reboot after it reports that every required EFI file is signed.
 
 ## Windows Verification / Resume BitLocker after Windows boots successfully
 
-Skip this section unless you dual-boot Windows. You can now reboot into Windows with Secure Boot enabled and confirm it works. If it does and you didn't have BitLocker enabled you may reboot back to Arch and continue the tutorial [here](https://github.com/larsoyd/ArchLinuxTutorials/blob/main/extra/tutorials/secureboot.md#18-optional-update-the-secure-boot-dbx-revocation-database). If it didn't follow the troubleshooting steps down below. 
+Skip this section unless you dual-boot Windows. You can now reboot into Windows with Secure Boot enabled and confirm it works. If it does and you didn't have BitLocker enabled you may reboot back to Arch and continue the tutorial [here](https://github.com/larsoyd/ArchLinuxTutorials/blob/main/extra/tutorials/secureboot.md#18-recommended-update-the-secure-boot-dbx-revocation-database). If it didn't follow the troubleshooting steps down below. 
 
 If you suspended BitLocker earlier, open an administrator Command Prompt and resume protection:
 
