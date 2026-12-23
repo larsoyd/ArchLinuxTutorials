@@ -1301,9 +1301,9 @@ The output should show `X11 Layout: no` and `X11 Model: pc105` for this example.
 
 ---
 
-### Kmscon virtual consoles
+### OPTIONAL: Kmscon virtual consoles
 
-I use kmscon for the text consoles reached with Ctrl+Alt+F2 through F6. It lets me use DejaVu Sans Mono there, with hardware acceleration and font scaling across my monitors. I keep the normal getty on tty1. Kmscon uses the [keyboard layout](#x11-keyboard-layout) set above.
+I use kmscon for the text consoles reached with Ctrl+Alt+F2 through F6. Unlike other technically optional steps in this tutorial but probably fine ones, this one I would consider is a proper optional step. It is a brand new and more modern text console and while it is default on Fedora now I have had issues with it on some computers. My older laptop did not do well with it. - But the reason I still include it and recommend at least trying it is because it makes using the virtual console much smoother in the modern day. It lets me use a more legible font with hardware acceleration and font scaling across my monitors. I keep the normal getty on tty1. Kmscon uses the [keyboard layout](#x11-keyboard-layout) set above.
 
 #### Install and configure
 
