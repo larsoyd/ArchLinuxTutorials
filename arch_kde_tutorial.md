@@ -273,7 +273,7 @@ systemd-repart \
   "$d"
 ```
 
-**B) Ext4 + fast commits:** `fast_commit` can reduce the time an application waits when it calls `fsync()` to flush changes to storage. Ext4 normally records whole metadata blocks in its journal, the log used to recover filesystem changes after a crash. Fast commits record only the metadata changes needed to reconstruct the update, reducing how much must be written to the journal.
+**B) Ext4 + fast commits:** `fast_commit` can reduce the time an application waits when it calls `fsync()` to flush changes to storage. Ext4 normally records whole metadata blocks in its journal, the log used to recover filesystem changes after a crash. Fast commits record only the metadata changes needed to reconstruct the update, reducing how much must be written to the journal. Some have reported data failures with this after a power outage but I myself don't really have a problem with power outages and I have never encountered any issues. This is an optimization that you could skip, but I felt like including it because I've used this by default for years now and not had any issues.
 
 This works with Ext4's default `data=ordered` mode. Ext4 still performs a full journal commit when an operation cannot use fast commits, the fast-commit area fills, or the normal commit timer expires. The benefit depends on your storage and workload, especially how often applications synchronize small writes. See the [kernel's Ext4 journaling explanation](https://docs.kernel.org/filesystems/ext4/journal.html) for details.
 
