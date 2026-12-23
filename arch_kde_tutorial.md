@@ -443,12 +443,15 @@ pacman -S --needed linux-firmware intel-ucode nano sudo systemd-ukify
 
 #### Optional: Use Dash for sh scripts
 
-I use Dash for `/usr/bin/sh` to reduce shell startup overhead. This has been the Linux default on Debian, Ubuntu, and all their derivatives for over 10 years. I have ran it as a default on Arch for years myself and never encountered any problems. Because it has been a staple of stable distros for so long you will almost never encounter a bash script in the wild that does not declare itself to be bash, but scripts that assume Bash features while declaring themselves as `sh` can fail with this change but trust me, it is very uncommon. `checkbashisms` can help identify such scripts, simply run it on a *.sh script and it will tell you if a script assumes bash while not declaring itself to be such.
+I use Dash for `/usr/bin/sh` to reduce shell startup overhead which makes booting quicker. This has been the Linux default on Debian, Ubuntu, and all their derivatives for over 10 years. I have ran it as a default on Arch for years myself and never encountered any problems. Because it has been a staple of stable distros for so long you will almost never encounter a bash script in the wild that does not declare itself to be bash, but scripts that assume Bash features while declaring themselves as `sh` can fail with this change but trust me, it is very uncommon. 
+
+If it is ever a problem which it has never been for me outside of scripts written by myself (see: laziness) `checkbashisms` can help identify such scripts, simply run it on a *.sh script and it will tell you if a script assumes bash while not declaring itself to be such. If it does all you have to do is add `#!/bin/bash` on top of the script, then save.
 
 ```zsh
 # Install Dash and the shell compatibility checker
 pacman -S --needed dash checkbashisms
 
+# Set dash as the default for sh scripts
 ln -sfT dash /usr/bin/sh
 ```
 
