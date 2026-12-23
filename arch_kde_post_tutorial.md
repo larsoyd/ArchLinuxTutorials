@@ -1038,10 +1038,14 @@ Then update the system using **one** of the following methods.
 
 Topgrade can coordinate updates across system packages, AUR packages, Flatpaks, language-specific tools, and firmware. I find it convenient on a system with several package managers.
 
-This example installs the standalone binary. Find the version you want on the [Topgrade releases page](https://github.com/topgrade-rs/topgrade/releases) and replace `vXX.X.X` before running the block. The example target is x86-64 Linux.
+This example installs the standalone binary. Find the version you want on the [Topgrade releases page](https://github.com/topgrade-rs/topgrade/releases) then run:
 
 ```zsh
 ver='vXX.X.X'
+```
+Once that is done, copy and paste this block into your terminal and it will be installed for you and update itself:
+
+```zsh
 target='x86_64-unknown-linux-gnu'
 tmpdir="$(mktemp -d)"
 mkdir -p "$HOME/.local/bin"
