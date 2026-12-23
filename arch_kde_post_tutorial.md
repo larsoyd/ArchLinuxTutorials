@@ -720,7 +720,9 @@ Contents of `local-bin.sh`:
 PATH=$HOME/.local/bin:$HOME/bin:$PATH
 ```
 
-#### Video acceleration
+#### Environmental Variables for NVIDIA 
+
+##### Video acceleration
 
 This is only necessary for NVIDIA to work with video acceleration.
 
@@ -736,7 +738,7 @@ export MOZ_DISABLE_RDD_SANDBOX=1
 export NVD_BACKEND=direct
 ```
 
-For NVIDIA driver **580.105.08 or newer** and with cuda installed you should also add this. It provides further support:
+If you have a NVIDIA card that supports the default driver we installed in the installation tutorial and have cuda installed you should also add this. It provides further support for hardware acceleration:
 
 ```sh
 export CUDA_DISABLE_PERF_BOOST=1
@@ -749,7 +751,7 @@ Log out of Plasma completely and log back in. If you added the last setting, che
 printenv CUDA_DISABLE_PERF_BOOST
 ```
 
-#### GStreamer decoder preference
+##### GStreamer decoder preference
 
 If GStreamer chooses Libav decoders instead of NVIDIA's hardware decoders, this setting raises the NVIDIA decoder ranks:
 
