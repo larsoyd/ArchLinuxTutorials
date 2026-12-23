@@ -1303,7 +1303,9 @@ The output should show `X11 Layout: no` and `X11 Model: pc105` for this example.
 
 ### OPTIONAL: Kmscon virtual consoles
 
-I use kmscon for the text consoles reached with Ctrl+Alt+F2 through F6. Unlike other technically optional steps in this tutorial but probably fine ones, this one I would consider is a proper optional step. It is a brand new and more modern text console and while it is default on Fedora now I have had issues with it on some computers. My older laptop did not do well with it. - But the reason I still include it and recommend at least trying it is because it makes using the virtual console much smoother in the modern day. It lets me use a more legible font with hardware acceleration and font scaling across my monitors. I keep the normal getty on tty1. Kmscon uses the [keyboard layout](#x11-keyboard-layout) set above.
+I use kmscon for the text consoles now on Ctrl+Alt+F2 through F6. Unlike other optional steps in my tutorials where I say it is technically optional but very recommended, this is a step that I would consider a proper **OPTIONAL** step. It is brand new and a more modern text console, and while it is default on Fedora I have had mixed results while using it on some computers. My older laptop did not take to it well. 
+
+But the reason I still include it and recommend at least trying it is because it makes using the virtual console so much better in the modern day. It lets you use a more legible font with hardware acceleration and font scaling across multiple monitors. - On my desktop I keep the normal getty on tty1 as a fallback and I will configure it here like that with a clean reversal step if it does not work for you. Kmscon uses the [keyboard layout](#x11-keyboard-layout) set above.
 
 #### Install and configure
 
