@@ -1135,7 +1135,7 @@ No output from `checkrebuild` normally means it found nothing to rebuild. If it 
 
 ### Games and Steam
 
-With multilib enabled, install Steam. The optional packages add legacy X11 fonts and automatic loading of the ntsync module:
+With multilib enabled, install Steam. The additional packages add UI font support in Steam for other language scripts and automatic loading of the ntsync module:
 
 ```zsh
 # Install Steam, legacy fonts, and ntsync autoloading
@@ -1169,18 +1169,18 @@ You can run this again to refresh an existing index. Without a reachable X displ
 
 #### Fix Steam MP4 playback
 
-If MP4 playback in Steam Chat is broken, close Steam completely and run its H.264 decoder unlock:
+MP4 playback in Steam Chat is broken by default, to fix it you have to close Steam completely and run its H.264 decoder unlock:
 
 ```zsh
 # Run the Steam H.264 decoder setup
 steam steam://unlockh264/
 ```
 
-Let Steam finish the download or setup it opens, quit it, then start it normally.
+Let Steam finish w/e download or setup it opens, then restart Steam.
 
 #### Optional: Load ntsync at boot
 
-Skip this if you installed `ntsync-autoload`. Ntsync implements Windows-style synchronization in the kernel for Wine. I use it as a possible performance improvement over earlier synchronization methods.
+Skip this if you installed `ntsync-autoload`. Ntsync implements Windows-style synchronization in the kernel for Wine. I use it as a potential performance improvement over earlier synchronization methods, it is basically becoming the standard now so there are only very minor edge issue reasons not to use it these days.
 
 ```zsh
 sudo mkdir -p /usr/lib/modules-load.d/
