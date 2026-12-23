@@ -508,7 +508,7 @@ LC_MEASUREMENT=nb_NO.UTF-8
 
 I am going to use a Norwegian keyboard layout and a Terminus console font. Replace these values according to your keyboard and font preferences.
 
-To find available console keymaps, XKB layouts and console fonts, use:
+To find available console keymaps & XKB layouts, use:
 
 ```bash
 # List available console keymaps
@@ -517,8 +517,15 @@ localectl list-keymaps
 # List available XKB layouts
 localectl list-x11-keymap-layouts
 
-# List available console fonts
-ls /usr/share/kbd/consolefonts/
+---
+
+## Tip: Find locals quicker by using a pipe with grep and -i to filter terminal output, mine is `NO` for Norway:
+
+# List available console keymaps
+localectl list-keymaps | grep -i NO
+
+# List available XKB layouts
+localectl list-x11-keymap-layouts | grep -i NO
 ```
 
 And finally, set your keyboard layouts and console font in `/etc/vconsole.conf`:
