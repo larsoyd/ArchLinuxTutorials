@@ -1287,7 +1287,7 @@ SystemMaxUse=50M
 
 For a non-US keyboard, I also configure an X11 layout for compatibility even though the main desktop uses Wayland. Kmscon [uses this layout too](https://github.com/kmscon/kmscon/blob/v10.0.4/src/misc/dbus.c), unless you set an `xkb-*` override in its configuration.
 
-Replace `no` and `pc105` with your layout and keyboard model. The other model that is common is `pc104` but you probably have a `pc105` layout which is indicated best by a big enter key, however if you are unsure check. My Norwegian keyboard uses `no` and `pc105`; use `us` for a US layout.
+Replace `no` and `pc105` with your layout and keyboard model. The other model that is uncommon outside of the U.S is `pc104` but even if you are American you probably have a `pc105` layout these days which is indicated best by having a big enter key, however if you are unsure check. My Norwegian keyboard uses `no` and `pc105`; use `us` for a US layout.
 
 ```zsh
 # Set the Norwegian XKB layout while keeping the console keymap
