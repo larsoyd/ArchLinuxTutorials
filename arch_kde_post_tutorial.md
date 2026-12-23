@@ -1446,7 +1446,7 @@ grep -H . /sys/bus/usb/devices/*/power/{control,runtime_status}
 
 ### Install yt-dlp
 
-Yt-dlp downloads media from supported websites. Choose **one** installation method.
+Yt-dlp downloads media from supported websites. **Use the tool in accordance with a site's terms and the rights to the media you download.** I do not condone any unauthorized use of this tool, and by using it you acknowledge this responsability - Choose **one** installation method:
 
 #### Option A: uv
 
@@ -1615,8 +1615,6 @@ Examples:
   ytclip '(link)' 3:51 - 3:54 360p
   ytclip '(link)' 00:03:51 - 00:03:54 best
 ```
-
-Use the tool in accordance with the site's terms and the rights to the media you download.
 
 ---
 
