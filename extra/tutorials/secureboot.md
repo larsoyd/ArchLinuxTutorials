@@ -333,7 +333,7 @@ Repeat until every boot file belonging to this installation is signed.
 sudo sbctl enroll-keys --microsoft
 ```
 
-Using `--microsoft` retains compatibility with firmware components, hardware Option ROMs, Windows boot files, and other EFI programs signed by Microsoft.
+**IMPORTANT:** *ALWAYS* include `--microsoft`, even if you are not planning to ever use Windows again. Using `--microsoft` also retains compatibility with firmware components, hardware Option ROMs, Windows boot files, and other EFI programs signed by Microsoft. If you do not retain that compatibility it can lead to unrecoverable BIOS issues.
 
 If sbctl prints an Option ROM or firmware warning, **STOP and read the message**.
 
