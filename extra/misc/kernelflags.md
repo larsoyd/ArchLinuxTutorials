@@ -5,7 +5,7 @@
 These options are embedded in the UKIs from `/etc/kernel/cmdline`.
 
 ```text
-rw rootflags=noatime nowatchdog loglevel=3 zswap.enabled=1 zswap.shrinker_enabled=1 zswap.compressor=zstd zswap.max_pool_percent=30
+rw rootflags=noatime nowatchdog loglevel=3 zswap.enabled=1 zswap.shrinker_enabled=1 zswap.compressor=lz4 zswap.max_pool_percent=30
 ```
 
 | Option | Purpose |
@@ -16,7 +16,7 @@ rw rootflags=noatime nowatchdog loglevel=3 zswap.enabled=1 zswap.shrinker_enable
 | `loglevel=3` | Set the console logging threshold. |
 | `zswap.enabled=1` | Explicitly enable Zswap. |
 | `zswap.shrinker_enabled=1` | Enable the Zswap shrinker. |
-| `zswap.compressor=zstd` | Select zstd compression for this example. |
+| `zswap.compressor=lz4` | Select lz4 compression for this example. |
 | `zswap.max_pool_percent=30` | Set the Zswap pool limit as a percentage of RAM. |
 
 To set your main monitor's mode at boot with `video=`, see [Primary monitor mode at boot](../../arch_kde_post_tutorial.md#primary-monitor-mode-at-boot) in the post-install guide.
