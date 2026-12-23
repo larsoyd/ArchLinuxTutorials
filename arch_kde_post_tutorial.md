@@ -1743,11 +1743,13 @@ The reported `charge_type` is usually `Trickle` or `Fast`. `Fast` confirms the r
 
 ---
 
-### Advanced: Qt animations on high-refresh-rate monitors
+### ADVANCED: Qt animations on high-refresh-rate monitors
 
-**QtWidget applications like System Settings and the Dolphin File Manager currently has an issue where they are locked to 60 FPS regardless of display settings. This means scrolling and animations in QtWidget applications appear slow on high refresh monitors. The issue is a hard coded value in Qt6 itself, which unfortunately cannot be changed via an environmental variable. Therefore you must replaces `qt6-base` to fix this, which is the foundational package KDE Plasma depends on. A broken or delayed update can thus leave the desktop unusable and may require recovery from a live environment.**
+This is a difficult one because in my opinion as a high refresh rate monitor user (i.e anything over 60Hz) I consider this a needed patch in order to not want to die while using my PC. Basically, the problem is that all QtWidget applications like System Settings and the Dolphin File Manager currently has an insane issue where they are locked to 60 FPS regardless of display settings. 
 
-Only consider it if you are comfortable entering a chroot and reinstalling the official `qt6-base` package to recover. Not for new users.
+This means that when you scroll or see animations in QtWidget applications they function sluggishly and look slow on high refresh monitors. The issue is a hard coded value in Qt6 itself, which unfortunately cannot be changed via an environmental variable. Therefore you must replace `qt6-base` in order to fix this (as said: insane), which is the foundational package that KDE Plasma and other Qt6 software depends on. What that means is that a broken or delayed update of this fork (which has happened to me at least 2 times) can leave your desktop unusable and your computer unbootable if you followed this tutorial and use `plasma-login-manager` which also depends on `qt6-base`. This may require recovery from a live environment.
+
+Only consider it if you are comfortable [chrooting](https://wiki.archlinux.org/title/Chroot#Using_arch-chroot) into your broken system via your Arch Installation Medium USB, logging into root and finally running `pacman -S qt6-base` to replace the out of step fork. This is easy, and something you *should* know how to do on Arch Linux, but it is not pleasant if you are a new user.
 
 The workaround targets Qt animations that appear capped around 60 frames per second on faster displays, such as scrolling in Dolphin or System Settings. The patch changes a timing value from 16 to 4. See the [KDE discussion of high-refresh-rate animations](https://www.old.reddit.com/r/kde/comments/1p26pu0/highrefreshrate_users_were_working_on_removing/) for context.
 
