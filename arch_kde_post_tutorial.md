@@ -1689,7 +1689,9 @@ pikaur -S --needed elisa
 
 ### Font rendering
 
-I prefer Lucidglyph's slightly heavier rendering. It does not affect Chromium browsers in the setup described here. See the [font-rendering discussion](https://old.reddit.com/r/linuxquestions/comments/1qzah2h/the_font_rendering_on_linux_is_just_bad_has/) for the background that led me to try it.
+By default the rendering of fonts on Linux is thin and awful (IMO). I prefer Lucidglyph's slightly heavier rendering. See the [font-rendering discussion](https://old.reddit.com/r/linuxquestions/comments/1qzah2h/the_font_rendering_on_linux_is_just_bad_has/) for the background that led me to try it. 
+
+A limitation of Lucidglyph is that it may be too heavy for some, lead to some glitching of font appearance which does not expect these new settings, and it does not work on any Chromium based browser and/or Electron app.
 
 Install the font and Lucidglyph:
 
