@@ -535,6 +535,8 @@ FONT=ter-118n
 
 Note that console keymaps and XKB layouts follow different naming conventions and do not necessarily share the same identifier.
 
+---
+
 KDE has its own keyboard configuration. Create it for your user so the desktop starts with the intended layout:
 
 ```zsh
