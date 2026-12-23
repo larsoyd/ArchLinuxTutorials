@@ -489,9 +489,9 @@ sudo sbctl verify
 
 **Never blindly assume that an automatic hook succeeded.**
 
-## 14) Optional: Add a Secure Boot check to Topgrade
+## 14) Recommended: Add a Secure Boot check to Topgrade
 
-If you use Topgrade, add verification as a post-command so it runs after updates. Otherwise, run `sudo sbctl verify` manually after updating. Open the Topgrade configuration:
+If you use Topgrade, add verification as a post-command so it runs after updates. Otherwise you have to run `sudo sbctl verify` manually after updating every time in order to not blindly assume the hook succeeded. If you aren't already using Topgrade, stuff like this is why you should. See Post-Install tutorial on how to install it. Once you have or if you already have, open the Topgrade configuration:
 
 ```zsh
 topgrade --edit-config
@@ -514,9 +514,9 @@ Now every Topgrade run will finish by checking:
 
 If verification fails, do not reboot until you fix the unsigned file.
 
-## 15) Troubleshooting: What to do if a future UKI is unsigned
+## 15) What to do if a future UKI is unsigned
 
-**If a verification fails with an unsigned file,** run:
+**If a verification has failed or ever fails with an unsigned file,** run:
 
 ```zsh
 sudo sbctl verify
@@ -531,9 +531,11 @@ sudo sbctl verify
 
 Only reboot after it reports that every required EFI file is signed.
 
-## 16a) Resume BitLocker after Windows boots successfully
+## Windows Verification / Resume BitLocker after Windows boots successfully
 
-Skip this section unless you dual-boot Windows. Boot Windows with Secure Boot enabled and confirm it works. If you suspended BitLocker earlier, open an administrator Command Prompt and resume protection:
+Skip this section unless you dual-boot Windows. You can now reboot into Windows with Secure Boot enabled and confirm it works. If it does and you didn't have BitLocker enabled you may reboot back to Arch and continue the tutorial here. If it didn't follow the troubleshooting steps down below. 
+
+If you suspended BitLocker earlier, open an administrator Command Prompt and resume protection:
 
 ```bat
 manage-bde -protectors -enable C:
@@ -551,9 +553,10 @@ You want the Windows drive to report:
 Protection Status: Protection On
 ```
 
-After resuming protection, confirm that Windows boots with the new measurements. Then return to Arch. If it does not, use the troubleshooting steps below.
+After resuming protection, reboot into Windows to confirm that Windows with BitLocker on works with the new measurements. Then return to Arch. If it does not, use the troubleshooting steps below.
 
-### Troubleshooting: If Windows asks for the recovery key
+
+#### Troubleshooting: If Windows asks for the recovery key
 
 A recovery prompt does not necessarily mean the Windows installation or encrypted data is damaged.
 
@@ -565,7 +568,7 @@ Once Windows starts, resume or reset BitLocker protection as normal so that it a
 manage-bde -protectors -enable C:
 ```
 
-### Troubleshooting: If Windows is rejected by the firmware
+#### Troubleshooting: If Windows is rejected by the firmware
 
 Enter the firmware and temporarily **disable Secure Boot only**.
 
@@ -585,7 +588,7 @@ sudo sbctl enroll-keys --microsoft
 
 **DO NOT** manually modify or privately re-sign `bootmgfw.efi`. Windows Boot Manager should remain signed, maintained and serviced by Microsoft.
 
-## 16b) Optional: Update the Secure Boot dbx revocation database
+## 18 Optional: Update the Secure Boot dbx revocation database
 
 The `dbx` database revokes vulnerable EFI programs and boot loaders. Fwupd may offer a UEFI dbx update after Secure Boot is enabled, even when no BIOS update is available.
 
