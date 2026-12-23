@@ -56,7 +56,9 @@ manage-bde -protectors -disable C: -rebootcount 0
 
 `-rebootcount 0` keeps protection suspended until you manually enable it again. This is useful because setting up custom Secure Boot keys may require several reboots between Windows, Arch, and the firmware settings.
 
-Suspending protection does not decrypt Windows or remove its protectors. It temporarily allows booting while the measured configuration changes. You can now disable Secure Boot in firmware and boot Arch.
+Suspending protection does not decrypt Windows or remove its protectors. It temporarily allows booting while the measured configuration changes. 
+
+You can now disable Secure Boot in firmware and boot Arch.
 
 ---
 
