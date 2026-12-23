@@ -18,13 +18,15 @@ Secure Boot makes the firmware reject untrusted or modified EFI boot files. In t
 
 **Secure Boot does not encrypt your files.** For protection against someone removing the SSD and reading it from another computer, you also need LUKS encryption.
 
-## Optional: Prepare Windows for dual boot
+## For Dual-Booting Windows Users
 
-Even though the tutorial didn't account for dual booting, some of you may be dual booting now or followed the tutorial on *every step* except for that. So this **OPTIONAL** section is **ONLY** for users who also boot Windows, please complete this preparation before changing Secure Boot keys. 
+Before you continue, please complete this check/preparation in Windows before changing your Secure Boot keys. 
 
-You may think clearing Platform Keys will break your Windows install, but it won't. Windows can boot with a custom Platform Key when the required Microsoft certificates remain in `KEK` and `db`. This guide includes them with `--microsoft` which every user regardless of dual booting or not is required to do.
+Even though the tutorial didn't account for dual booting, some of you may be dual booting *now* after you installed Linux with my tutorial or followed the tutorial on *every step* except for that. So any step whose name starts with **Windows:** are **ONLY** for users who also boot Windows, if you do you must do them in the order I have placed them, but if not you can skip them. 
 
-### Prepare Windows
+**FYI:** You may think clearing Platform Keys will break your existing Windows install, but unless you made a mistake it will not. Windows can boot with a custom Platform Key even if the key it installed with has been cleared. Windows instead uses required Microsoft certificates which remain in `KEK` and `db`. This guide requires any user include them with `--microsoft` when making new keys. More on that later.
+
+### Windows: Preparation
 
 Boot Windows before starting any other steps of this tutorial. If you disabled Secure Boot for the Arch installation, re-enable it in firmware for this preparation.
 
@@ -531,11 +533,11 @@ sudo sbctl verify
 
 Only reboot after it reports that every required EFI file is signed.
 
-## Windows Verification / Resume BitLocker after Windows boots successfully
+## Windows: Verification / Resume BitLocker after Windows boots successfully
 
 Skip this section unless you dual-boot Windows. You can now reboot into Windows with Secure Boot enabled and confirm it works. If it does and you didn't have BitLocker enabled you may reboot back to Arch and continue the tutorial [here](https://github.com/larsoyd/ArchLinuxTutorials/blob/main/extra/tutorials/secureboot.md#18-recommended-update-the-secure-boot-dbx-revocation-database). If it didn't follow the troubleshooting steps down below. 
 
-If you suspended BitLocker earlier, open an administrator Command Prompt and resume protection:
+If you had BitLocker on you may get a warning and be prompted to put in your password which you made earlier. This is because the TPM was changed with your new keys and it's a one time security measure. After you've booted Windows, open up an administrator Command Prompt and resume protection:
 
 ```bat
 manage-bde -protectors -enable C:
